@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/screens/auth/home/article_screens.dart';
+import 'package:flutter_application_1/screens/auth/home/error_screens.dart';
 import 'package:flutter_application_1/screens/auth/home/mood_screen.dart';
 import 'package:flutter_application_1/screens/auth/home/mood_stats_screen.dart';
 import 'package:flutter_application_1/screens/auth/sign_in_screens.dart';
@@ -16,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: MoodStatsScreen(),
+      home: ErrorScreens(),
     );
   }
 }

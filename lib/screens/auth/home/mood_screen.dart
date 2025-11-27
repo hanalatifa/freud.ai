@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/themes/app_colors.dart';
 class MoodScreen extends StatelessWidget {
   const MoodScreen({super.key});
 
@@ -7,17 +8,13 @@ class MoodScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          /// 🔹 BACKGROUND IMAGE (full screen)
           Positioned.fill(
             child: Image.asset(
-              'assets/mood-tracker.png',   // gambar utama screen
+              'assets/mood-tracker.png',   
               fit: BoxFit.cover,
             ),
           ),
-
-          /// 🔹 BUTTON FILTER (lingkaran kecil di tengah)
           Positioned(
-            // top: 490, 
             bottom: 390,   
             left: 0,
             right: 0,
@@ -27,20 +24,20 @@ class MoodScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => const MoodScreen(),
+                      builder: (_) => MoodScreen(),
                     ),
                   );
                 },
                 child: Container(
                   width: 85,
                   height: 85,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF4A2E1A),   // warna coklat tombol (ambil dari desain)
+                    color: AppColors.textColor,   
                   ),
                   child: Center(
                     child: Image.asset(
-                      'assets/filter-icon.png', // ikon slider putih kamu
+                      'assets/filter-icon.png', 
                       width: 100,
                       height: 100,
                     ),

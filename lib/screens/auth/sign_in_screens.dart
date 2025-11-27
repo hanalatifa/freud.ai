@@ -27,7 +27,6 @@ class _SignInScreensState extends State<SignInScreens> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // ---------------- HEADER ----------------
             Stack(
               children: [
                 ClipPath(
@@ -50,8 +49,6 @@ class _SignInScreensState extends State<SignInScreens> {
             ),
 
             const SizedBox(height: 20),
-
-            // ---------------- TITLE ----------------
             Text(
               'Sign In To freud.ai',
               style: TextStyle(
@@ -68,7 +65,6 @@ class _SignInScreensState extends State<SignInScreens> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // ---------------- EMAIL ----------------
                   const Text('Email Address'),
                   const SizedBox(height: 6),
                   TextField(
@@ -127,8 +123,6 @@ class _SignInScreensState extends State<SignInScreens> {
                     ),
 
                   const SizedBox(height: 20),
-
-                  // ---------------- PASSWORD ----------------
                   const Text('Password'),
                   const SizedBox(height: 6),
                   TextField(
@@ -217,8 +211,6 @@ class _SignInScreensState extends State<SignInScreens> {
                   ),
 
                   const SizedBox(height: 25),
-
-                  // ---------------- SOCIAL ICONS ----------------
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -231,8 +223,6 @@ class _SignInScreensState extends State<SignInScreens> {
                   ),
 
                   const SizedBox(height: 20),
-
-                  // ---------------- SIGN UP LINK ----------------
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

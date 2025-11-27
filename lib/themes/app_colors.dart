@@ -7,4 +7,5 @@ class AppColors {
   static const Color errorInputButtonColor = Color(0xFFFFEFE5); 
   static const Color errorInputButtonColor2 = Color(0xFFED7E1C); 
   static const Color backgroundButton = Color(0xFFC9C7C5); 
+  static const Color newButton = Color(0xFFF4BE96); 
 }

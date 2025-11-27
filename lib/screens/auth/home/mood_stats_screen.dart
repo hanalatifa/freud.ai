@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/themes/app_colors.dart';
 
 class MoodStatsScreen extends StatelessWidget {
   const MoodStatsScreen({super.key});
@@ -8,33 +9,27 @@ class MoodStatsScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          /// 🔹 BACKGROUND IMAGE (full layout)
           Positioned.fill(
             child: Image.asset(
               'assets/mood-stats.png',   
               fit: BoxFit.cover,
             ),
           ),
-
-          /// 🔹 FLOATING ADD BUTTON (+)
           Positioned(
-            bottom: 50, // sesuaikan dengan desain
+            bottom: 50, 
             left: 0,
             right: 0,
             child: Center(
               child: GestureDetector(
-                onTap: () {
-                  // Arahkan ke halaman selanjutnya jika ada
-                  // Navigator.push(context, MaterialPageRoute(builder: (_) => NextScreen()));
-                },
+                onTap: () {},
                 child: Container(
                   width: 90,
                   height: 90,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF8AAF53), // warna hijau dari gambar
+                    color: AppColors.circleColor, 
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.add,
                       size: 45,
@@ -45,9 +40,6 @@ class MoodStatsScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          /// 🔹 BOTTOM NAV OVERLAY (jika bagian bawah gambar tidak menutup layar)
-          // Kalau background sudah full + ada bottom nav dalam gambar, bagian ini tidak perlu
         ],
       ),
     );
