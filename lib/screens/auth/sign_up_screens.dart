@@ -1,0 +1,318 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_1/themes/app_colors.dart';
+
+class SignUpScreens extends StatefulWidget {
+  const SignUpScreens({super.key});
+
+  @override
+  State<SignUpScreens> createState() => _SignUpScreensState();
+}
+
+class _SignUpScreensState extends State<SignUpScreens> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  bool _obscurePassword = true;
+  bool _isEmailValid = true;
+  bool _isPasswordValid = true;
+  bool _isConfirmPasswordValid = true;
+  bool _passwordTouched = false;
+  bool _confirmPasswordTouched = false;
+
+  bool _validateEmail(String email) {
+    return RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w]{2,4}$").hasMatch(email);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                ClipPath(
+                  clipper: HeaderClipper(),
+                  child: Container(
+                    height: 140,
+                    width: double.infinity,
+                    color: AppColors.circleColor,
+                  ),
+                ),
+                Positioned(
+                  top: 40,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: Image.asset('assets/logo.png', width: 60),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 20),
+            Text(
+              'Sign Up For Free',
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textColor,
+              ),
+            ),
+            SizedBox(height: 30),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Email Address'),
+                  SizedBox(height: 6),
+                  TextField(
+                    controller: _emailController,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your email...',
+                      prefixIcon: Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Image.asset(
+                          'assets/email-logo.png',
+                          width: 24,
+                          height: 24,
+                        ),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(40),
+                        borderSide: BorderSide(
+                          color: AppColors.errorInputButtonColor2,
+                          width: 2,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (!_isEmailValid)
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.errorInputButtonColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.errorInputButtonColor2,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset('assets/warning.png', width: 20),
+                          SizedBox(width: 8),
+                          Text(
+                            'Invalid Email Address!',
+                            style: TextStyle(
+                              color: AppColors.errorInputButtonColor2,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SizedBox(height: 20),
+                  Text('Password'),
+                  SizedBox(height: 6),
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: true,
+                    onChanged: (value) {
+                      setState(() {
+                        _passwordTouched = true;
+                        _isPasswordValid = value.length >= 6;
+                        _isConfirmPasswordValid =
+                            value == _confirmPasswordController.text;
+                      });
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Enter your password...',
+                      prefixIcon: Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Image.asset('assets/lock.png', width: 20),
+                      ),
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _obscurePassword = !_obscurePassword;
+                          });
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Image.asset('assets/eye.png', width: 22),
+                        ),
+                      ),
+
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                    ),
+                  ),
+                  if (!_isPasswordValid)
+                    Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Password must be at least 6 characters',
+                        style: TextStyle(
+                          color: AppColors.errorInputButtonColor2,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  SizedBox(height: 20),
+                  Text('Password Confirmation'),
+                  SizedBox(height: 6),
+                  TextField(
+                    controller: _confirmPasswordController,
+                    obscureText: true,
+                    onChanged: (value) {
+                      setState(() {
+                        _confirmPasswordTouched = true;
+                        _isConfirmPasswordValid =
+                            value == _passwordController.text;
+                      });
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Confirm your password...',
+                      prefixIcon: Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Image.asset(
+                          'assets/lock.png',
+                          width: 20,
+                          height: 20,
+                        ),
+                      ),
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _obscurePassword = false;
+                          });
+                        },
+                        child: Padding(
+                          padding: EdgeInsets.all(12),
+                          child: Image.asset('assets/eye.png', width: 20),
+                        ),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                    ),
+                  ),
+                  if (!_isConfirmPasswordValid)
+                    Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Password do not match',
+                        style: TextStyle(
+                          color: AppColors.errorInputButtonColor2,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  SizedBox(height: 30),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _isEmailValid = _validateEmail(_emailController.text);
+                          _isPasswordValid =
+                              _passwordController.text.length >= 6;
+                          _isConfirmPasswordValid =
+                              _confirmPasswordController.text ==
+                              _passwordController.text;
+                        });
+
+                        if (_isEmailValid &&
+                            _isPasswordValid &&
+                            _isConfirmPasswordValid) {
+                          print("Email: ${_emailController.text}");
+                          print("Email: ${_passwordController.text}");
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.brown,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            "Sign Up",
+                            style: TextStyle(fontSize: 18, color: Colors.white),
+                          ),
+                          const SizedBox(width: 8),
+                          Image.asset(
+                            'assets/arrow-right.png',
+                            width: 20,
+                            height: 20,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Already have an account? '),
+                      GestureDetector(
+                        onTap: () {},
+                        child: Text(
+                          'Sign in.',
+                          style: TextStyle(
+                            color: AppColors.errorInputButtonColor2,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 30),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HeaderClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    Path path = Path();
+    path.lineTo(0, size.height * 0.70);
+    path.quadraticBezierTo(
+      size.width / 2,
+      size.height * 1.20,
+      size.width,
+      size.height * 0.70,
+    );
+
+    path.lineTo(size.width, 0);
+    path.close();
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
